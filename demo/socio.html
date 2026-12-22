@@ -39,15 +39,16 @@
 </style>
 </head>
 <body class="hz hz-e0 e0p">
-<header class="e0p-top"><div class="wrap"><a class="e0p-brand" href="index.html"><i>0</i>Escaño 0 <small>Colectivo Barrio Vivo (ejemplo)</small></a>
+<header class="e0p-top"><div class="wrap"><a class="e0p-brand" href="index.html"><i>0</i>Escaño 0 <small id="e0-asoc">Colectivo Barrio Vivo (ejemplo)</small></a>
 <nav aria-label="Plataforma"><a href="index.html">Cambiar de acceso</a><a href="../index.html">Dossier</a></nav></div></header>
+<script>try { window.E0_NOMBRE = (JSON.parse(localStorage.getItem('e0-dossier')) || {}).nom.trim(); } catch (e) {} if (window.E0_NOMBRE) { document.getElementById('e0-asoc').textContent = window.E0_NOMBRE + ' (demo)'; document.title = 'Escaño 0 · ' + window.E0_NOMBRE; }</script>
 <main>
 <div id="e0" class="hz-gate"><noscript><p class="wrap">Activa JavaScript para usar Escaño 0.</p></noscript></div>
 </main>
 <footer class="e0p-pie"><div class="wrap">Escaño 0 · plataforma de demostración hecha por Factoría Lab. Los datos de esta demo se guardan en este navegador.</div></footer>
-<script>window.HZ_USUARIO = 'alex'; window.HZ_PLATAFORMA = 'Colectivo Barrio Vivo';</script>
+<script>window.HZ_USUARIO = 'alex'; window.HZ_PLATAFORMA = window.E0_NOMBRE || 'Colectivo Barrio Vivo';</script>
 <script src="js/hz-usuarios.js?v=5" defer></script>
 <script src="js/herramientas.js?v=6" defer></script>
-<script src="js/escano.js?v=5" defer></script>
+<script src="js/escano.js?v=6" defer></script>
 </body>
 </html>

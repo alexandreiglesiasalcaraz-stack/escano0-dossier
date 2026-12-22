@@ -47,6 +47,11 @@ svg.hem{width:100%;height:auto;display:block;overflow:visible}svg rect{transitio
 
 #eco{font-weight:600;font-size:15.5px;margin-top:8px;min-height:24px;overflow-wrap:anywhere}h1,h2{overflow-wrap:anywhere}h1.l{font-size:clamp(32px,4.6vw,54px)}
 
+.nr{display:grid;grid-template-columns:minmax(0,1fr) auto}
+#port{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:#0b0b0c;color:#fff;display:flex;overflow-y:auto;padding:24px max(5vw,20px)}#port[hidden]{display:none}
+#port>div{margin:auto;width:100%;max-width:640px;text-align:center}#port p{margin:0 auto}#port h2{font-size:clamp(36px,9vw,72px);max-width:none;margin:10px 0 24px;color:#ff8f4d}#port svg{max-width:440px;margin:0 auto 20px;max-height:38vh}#port .pp{font-size:19px;font-weight:600}
+#port .row{justify-content:center;margin-top:24px}#port button{border-color:#fff;color:#fff}#port .f{background:var(--or);border-color:var(--or);color:#0b0b0c}
+
 /* Prueba */
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px}
 .tabs button{border:0;border-bottom:4px solid var(--line);padding:14px 6px;color:var(--ink2)}.tabs [aria-selected=true]{border-color:var(--or);color:var(--ink)}
@@ -88,6 +93,12 @@ svg.hem{width:100%;height:auto;display:block;overflow:visible}svg rect{transitio
 </style>
 </head>
 <body>
+<div id="port" role="dialog" aria-modal="true" aria-labelledby="pn" hidden><div>
+  <p>Escaño 0, preparado para</p><h2 id="pn"></h2>
+  <svg class="hem" id="ph" viewBox="0 0 400 226" aria-hidden="true"></svg>
+  <p class="pp" id="pp"></p>
+  <div class="row"><button class="f" id="pok">Ver nuestro dossier</button><button id="pno">Cambiar el nombre</button></div>
+</div></div>
 <header class="hero band"><div class="in">
   <div class="bar"><span class="mk"><i>0</i>Escaño 0</span><img src="logo-positivo.svg" alt="Factoría Lab"></div>
   <div class="hg">
@@ -95,7 +106,7 @@ svg.hem{width:100%;height:auto;display:block;overflow:visible}svg rect{transitio
       <h1 id="tit">Presidir no es perseguir cuotas.</h1>
       <p class="lead">Escaño 0 reúne las cuotas, las cuentas, los avisos y las asambleas de tu asociación en un solo sitio. Dinos quiénes sois y este dossier se adapta a vosotros.</p>
       <div class="set">
-        <div><label for="nom">Nombre de tu asociación</label><input type="text" id="nom" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Escríbelo aquí"><p id="eco" role="status"></p></div>
+        <div><label for="nom">Nombre de tu asociación</label><div class="nr"><input type="text" id="nom" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Escríbelo aquí"><button class="f" id="poner">Ponerlo</button></div><p id="eco" role="status"></p></div>
         <div><label for="num">¿Cuántas personas sois? <span class="n" data-n></span></label><input type="range" id="num" min="10" max="150" value="40"></div>
       </div>
       <div class="row mt"><a class="b f" href="#probar">Probarlo aquí mismo</a><a class="b" href="#precio">Ver vuestro precio</a></div>
@@ -107,7 +118,7 @@ svg.hem{width:100%;height:auto;display:block;overflow:visible}svg rect{transitio
 <main>
 <section class="band soft" id="probar"><div class="in">
   <h2>Cuatro problemas de cada mes, resueltos con un toque</h2>
-  <p class="lead">Toca los botones: funciona. Los nombres y las cifras son de ejemplo.</p>
+  <p class="lead" id="lpr"></p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="pan" id="pan" role="tabpanel"></div>
 </div></section>
@@ -122,7 +133,7 @@ svg.hem{width:100%;height:auto;display:block;overflow:visible}svg rect{transitio
 
 <section class="band soft" id="roles"><div class="in">
   <h2>Entra en la demo completa y mira lo que vería cada persona</h2>
-  <p class="lead">Es una asociación inventada, el Colectivo Barrio Vivo. Toca lo que quieras: no se rompe nada.</p>
+  <p class="lead" id="lro"></p>
   <div class="g3">
     <div><h3>Presidencia y junta</h3><ul><li>Socios, cuotas, avisos y actividades</li><li>Reuniones de junta, actas y tareas</li><li>Pagos grandes con más de una firma</li><li>Equipos de trabajo e inventario</li></ul><p class="cr">coordinacion@barriovivo.example<br>Contraseña: barriovivo2027</p><a class="b f" href="demo/admin.html">Entrar como junta</a></div>
     <div><h3>Tesorería</h3><ul><li>Libro de caja, de banco y de efectivo</li><li>Presupuesto frente a gasto real</li><li>Subvenciones y sus justificantes</li><li>Cuentas anuales para la asamblea</li></ul><p class="cr">omar@barriovivo.example<br>Contraseña: tesoreria2027</p><a class="b" href="demo/tesoreria.html">Entrar como tesorería</a></div>
@@ -169,7 +180,7 @@ svg.hem{width:100%;height:auto;display:block;overflow:visible}svg rect{transitio
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const eur=(n,d)=>n.toLocaleString('es-ES',{minimumFractionDigits:d??(n%1?2:0),maximumFractionDigits:d??2,useGrouping:'always'})+' €';
+const eur=(n,d)=>{d=d??(Math.abs(n%1)>1e-9?2:0);const [a,b]=n.toFixed(d).split('.');return a.replace(/\B(?=(\d{3})+$)/g,'.')+(b?','+b:'')+' €'};
 let S={nom:'',n:40,per:'m',dest:'j',tab:'cuotas',h:[3,2,4,2,3]};
 try{const g=JSON.parse(localStorage.getItem('e0-dossier'));if(g)S={...S,...g}}catch(e){}
 const save=()=>{try{localStorage.setItem('e0-dossier',JSON.stringify(S))}catch(e){}};
@@ -253,7 +264,9 @@ function todo(){
   $('cap').textContent=S.nom.trim()?S.nom.trim()+': '+S.n+' personas, cada una con su sitio':S.n+' personas, cada una con su sitio';
   const m=S.nom.trim();
   $('tit').textContent=m?m+': presidir no es perseguir cuotas.':'Presidir no es perseguir cuotas.';$('tit').className=m.length>14?'l':'';
-  $('eco').textContent=m?'Hecho: este dossier ya es para '+m+'.':'';
+  $('eco').textContent=m?'Pulsa «Ponerlo» y mira.':'';
+  $('lpr').textContent=(m?'Así sería en '+m+'. ':'')+'Toca los botones: funciona. Los nombres y las cifras son de ejemplo.';
+  $('lro').textContent=m?'La demo se abre con el nombre de '+m+'. Las personas y las cuentas son inventadas: toca lo que quieras, no se rompe nada.':'Es una asociación inventada, el Colectivo Barrio Vivo. Toca lo que quieras: no se rompe nada.';
   $('tpre').textContent=m?'Lo que costaría para '+m:'Lo que os costaría';
   $('tqa').textContent=m?'Lo que preguntará la junta de '+m:'Lo que preguntará vuestra junta';
   $('tfin').textContent=m?'Llévalo a la próxima junta de '+m:'Llévalo a la próxima junta';
@@ -261,8 +274,23 @@ function todo(){
 }
 $('nom').value=S.nom;
 for(const v of['input','change'])$('nom').addEventListener(v,e=>{if(e.target.value===S.nom)return;S.nom=e.target.value;todo()});
-$('nom').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();$('tit').scrollIntoView({block:'center'})}});
+$('nom').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();poner()}});
 for(const i of['num','num2'])$(i).addEventListener('input',e=>{S.n=+e.target.value;todo()});
+function cerrar(){$('port').hidden=true;document.documentElement.style.overflow=''}
+function poner(){
+  S.nom=$('nom').value.trim();todo();
+  if(!S.nom){$('eco').textContent='Escribe primero el nombre de tu asociación.';$('nom').focus();return}
+  $('nom').blur();const t=tier();
+  $('pn').textContent=S.nom;$('ph').innerHTML=hemi(S.n,i=>i%3===1?'#fff':'#f26a1b','#fff','#0b0b0c');
+  $('pp').textContent=S.n+' personas'+(S.n>=150?' o más':'')+' · '+eur(t.m,2)+' al mes + IVA';
+  $('port').hidden=false;$('port').scrollTop=0;document.documentElement.style.overflow='hidden';$('pok').focus({preventScroll:true});
+}
+$('poner').addEventListener('click',poner);
+$('pok').addEventListener('click',()=>{cerrar();$('probar').scrollIntoView();$('eco').textContent='Puesto: '+S.nom+'.'});
+$('pno').addEventListener('click',()=>{cerrar();$('nom').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+// En GitHub Pages el navegador guarda copias 10 minutos: se pide siempre la demo actual
+if(/github\.io$/.test(location.hostname))document.querySelectorAll('a[href^="demo/"]').forEach(a=>a.href+='?v=3');
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;let foco=null;
   if(d.t){S.tab=d.t;prueba();foco='t-'+d.t}

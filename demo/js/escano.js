@@ -161,6 +161,9 @@
     if (d.v === 2) { Object.assign(d, ejemplo3()); d.mov.forEach((m, i) => { if (!m.proy) { const r = PROY_AUTO.find(([re]) => re.test(m.c)); if (r) m.proy = r[1]; } if (m.conc === undefined) m.conc = m.cta === 'banco' && i % 5 !== 4; }); d.v = 3; }
     if (d.v === 3) { d.junta = junta0(); d.v = 4; }
     if (d.v === 4) { Object.assign(d, ejemplo5()); d.grupos.forEach((g, i) => { g.coord = g.coord || g.mi[0]; g.tareas = g.tareas || (i === 0 ? [{ id: 'gt1', t: 'Actualizar la guía de fianzas', r: 's2', hecha: false }, { id: 'gt2', t: 'Atender los dos casos del jueves', r: 's6', hecha: false }] : i === 1 ? [{ id: 'gt3', t: 'Cerrar cuentas de la barra', r: 's4', hecha: true }, { id: 'gt4', t: 'Pedir permiso para la fiesta de fin de año', r: 's3', hecha: false }] : []); }); if (!d.grupos[1].mi.includes('s3')) d.grupos[1].mi.push('s3'); d.v = 5; }
+    // Nombre escrito en el dossier; sin él, la asociación de ejemplo
+    const N = window.E0_NOMBRE; d.cfg.nombre = N ? N + ' (demo)' : 'Colectivo Barrio Vivo (ejemplo)';
+    d.cfg.siglas = N ? N.split(/\s+/).filter(x => /^[A-ZÁÉÍÓÚÑ0-9]/.test(x)).map(x => x[0]).join('').slice(0, 3) || N[0].toUpperCase() : 'BV';
     return d;
   }
   let D = leer(K, null); if (!D || ![1, 2, 3, 4, 5].includes(D.v)) D = ejemplo(); D = migrar(D);

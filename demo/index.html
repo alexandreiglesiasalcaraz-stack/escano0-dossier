@@ -38,9 +38,10 @@
 </style>
 </head>
 <body class="e0p">
-<header class="e0p-top"><div class="wrap"><a class="e0p-brand" href="index.html"><i>0</i>Escaño 0 <small>Colectivo Barrio Vivo (ejemplo)</small></a>
+<header class="e0p-top"><div class="wrap"><a class="e0p-brand" href="index.html"><i>0</i>Escaño 0 <small id="e0-asoc">Colectivo Barrio Vivo (ejemplo)</small></a>
 <nav aria-label="Dossier"><a href="../index.html">Volver al dossier</a></nav>
 </div></header>
+<script>try { window.E0_NOMBRE = (JSON.parse(localStorage.getItem('e0-dossier')) || {}).nom.trim(); } catch (e) {} if (window.E0_NOMBRE) { document.getElementById('e0-asoc').textContent = window.E0_NOMBRE + ' (demo)'; document.title = 'Escaño 0 · ' + window.E0_NOMBRE; }</script>
 <main><div class="wrap">
 <section class="e0p-hero"><p class="tag">Plataforma de la asociación</p><h1>Entra en Escaño 0 con tu acceso.</h1>
 <p class="lead">Cada persona entra por su enlace y ve solo lo que le toca según su rol: la junta lo gestiona todo, la tesorería lleva las cuentas y cada socio ve su cuota, las votaciones, la asamblea, sus equipos y los documentos compartidos.</p></section>
