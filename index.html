@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escaño 0 para tu asociación</title>
+<meta name="claude:search" content="Dossier interactivo de Escaño 0, una plataforma para gestionar asociaciones. Quien lo lee pone el nombre y el tamaño de su asociación, prueba cuotas, votaciones, cuentas y avisos, calcula las horas de gestión y compara precios. Portada naranja con un hemiciclo de asientos. Incluye una demo con datos ficticios.">
+<meta name="description" content="Cuotas, cuentas, avisos y asambleas de tu asociación en un solo sitio.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="demo/css/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111113);--soft:light-dark(#f4f4f1,#1b1b1e);--card:light-dark(#fff,#232327);--ink:light-dark(#0b0b0c,#fff);--ink2:light-dark(#45454b,#c9c9cc);--line:light-dark(#d9d9d4,#3b3b41);--or:#f26a1b;--ortx:light-dark(#b8420a,#ff8f4d);--ok:light-dark(#0a7a4b,#4fd39a);--k:#0b0b0c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{line-height:1.06;letter-spacing:-.032em;font-weight:650;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px)}h2{font-size:clamp(30px,4vw,48px);max-width:20ch}h3{font-size:22px;letter-spacing:-.02em;line-height:1.2}
+p{margin:0;max-width:62ch}.lead{font-size:clamp(17px,1.7vw,20px);color:var(--ink2);margin-top:16px}.sm{font-size:14.5px;color:var(--ink2)}
+a{color:inherit;text-underline-offset:3px}
+button,.b{font:600 16px/1.2 Inter,Arial,sans-serif;min-height:46px;padding:12px 18px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:0}
+.f{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #4c6bff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.soft{background:var(--soft)}
+input[type=text]{font:600 18px Inter,Arial,sans-serif;width:100%;padding:12px 14px;border:2px solid var(--k);background:#fff;color:var(--k);border-radius:0;min-height:50px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:currentColor}
+input[type=range]::-moz-range-track{height:6px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;background:#fff;border:6px solid var(--k)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;background:#fff;border:6px solid var(--k);border-radius:0;box-sizing:border-box}
+
+/* Portada */
+.hero{background:var(--or);color:var(--k);padding-top:22px}
+.hero .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(32px,5vw,64px)}
+.mk{display:flex;gap:10px;align-items:center;font-weight:700;font-size:20px;letter-spacing:-.02em}.mk i{display:grid;place-items:center;width:34px;height:34px;background:var(--k);color:#fff;font-style:normal}
+.hero .bar img{height:26px;display:block}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .lead{color:var(--k)}.hero label{font-weight:600;font-size:15.5px;display:block;margin-bottom:6px}
+.set{display:grid;gap:16px;margin-top:28px;max-width:470px}.set .n{font-size:22px;font-weight:700}
+.hero .b{border-color:var(--k);color:var(--k)}.hero .f{background:var(--k);color:#fff}
+svg.hem{width:100%;height:auto;display:block;overflow:visible}svg rect{transition:fill .25s}
+.cap{text-align:center;margin:14px auto 0;font-weight:600;font-size:18px;overflow-wrap:anywhere}
+
+/* Prueba */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px}
+.tabs button{border:0;border-bottom:4px solid var(--line);padding:14px 6px;color:var(--ink2)}.tabs [aria-selected=true]{border-color:var(--or);color:var(--ink)}
+.pan{background:var(--card);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:440px}
+.pan>div{padding:clamp(20px,3vw,36px)}.pan>.say{background:var(--k);color:#fff;display:flex;flex-direction:column;gap:14px;justify-content:center}.say p{color:#dcdcdf}.say h3{font-size:28px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.li small{display:block;color:var(--ink2);font-size:14px}
+.li button{min-height:44px;padding:8px 12px;font-size:14.5px;border-width:1.5px;flex:none}.okk{color:var(--ok);font-weight:650;font-size:15px;flex:none}
+.big{font-size:clamp(34px,4vw,46px);font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.pb{height:12px;background:var(--line);margin:10px 0;position:relative}.pb i{display:block;height:100%;background:var(--or);transition:width .35s}.pb b{position:absolute;top:-5px;height:22px;width:3px;background:var(--ink)}
+.mt{margin-top:18px}.msg{border:1.5px solid var(--line);padding:16px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:15px;border-width:1.5px;padding:10px 14px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* Horas */
+.hr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:32px;align-items:start}
+.h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:center}
+.h p{font-size:15.5px;color:var(--ink2);margin-top:3px}
+.st{display:flex;align-items:center}.st button{width:44px;padding:0;font-size:20px;min-height:44px}.st output{width:62px;text-align:center;font-weight:650}
+.tot{background:var(--or);color:var(--k);padding:clamp(22px,3vw,36px)}.tot .big{font-size:clamp(60px,8vw,96px)}
+
+/* Roles */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.g3>div{display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--ink);padding-top:18px}.g3 ul{margin:0;padding-left:19px;color:var(--ink2)}.g3 li{margin:5px 0}.g3 .b{margin-top:auto;align-self:flex-start}
+.cr{font-size:14.5px;overflow-wrap:anywhere}
+
+/* Precio */
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:28px;border:2px solid var(--ink)}
+.pr>div{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:10px}.pr>div+div{background:var(--or);color:var(--k)}.pr>div+div .sm{color:var(--k)}
+.cmp{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.cmp div span{display:flex;justify-content:space-between;gap:12px}.cmp i{display:block;height:26px;background:var(--ink2);margin-top:5px;transition:width .3s}.cmp .w i{background:var(--or)}.cmp span b{white-space:nowrap;flex:none}
+
+/* Preguntas y cierre */
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(28px,5vw,72px);margin-top:36px}.qa p{color:var(--ink2);margin-top:8px}
+.fin{background:var(--k);color:#fff}.fin .lead,.fin .sm{color:#c9c9cc}.fin button,.fin .b{border-color:#fff;color:#fff}.fin .f,.fin .chips [aria-pressed=true]{background:#fff;color:var(--k)}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px)}
+#txt{white-space:pre-wrap;overflow-wrap:anywhere;background:#1f1f23;padding:20px;font-size:15.5px;margin:14px 0;max-width:none}
+.fin footer{border-top:1px solid #3b3b41;margin-top:56px;padding-top:22px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}.fin footer img{height:26px}
+@media(max-width:820px){.hg,.pan,.hr,.g3,.pr,.qa,.fg{grid-template-columns:minmax(0,1fr)}.pan{min-height:0}.tabs button{font-size:15px}.hero .bar img{height:20px}}
+@media(max-width:480px){.tabs button{font-size:14px;padding:14px 2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero band"><div class="in">
+  <div class="bar"><span class="mk"><i>0</i>Escaño 0</span><img src="logo-positivo.svg" alt="Factoría Lab"></div>
+  <div class="hg">
+    <div>
+      <h1>Presidir no es perseguir cuotas.</h1>
+      <p class="lead">Escaño 0 reúne las cuotas, las cuentas, los avisos y las asambleas de tu asociación en un solo sitio. Dinos quiénes sois y este dossier se adapta a vosotros.</p>
+      <div class="set">
+        <div><label for="nom">Nombre de tu asociación</label><input type="text" id="nom" maxlength="60" autocomplete="off" placeholder="Escríbelo aquí"></div>
+        <div><label for="num">¿Cuántas personas sois? <span class="n" data-n></span></label><input type="range" id="num" min="10" max="150" value="40"></div>
+      </div>
+      <div class="row mt"><a class="b f" href="#probar">Probarlo aquí mismo</a><a class="b" href="#precio">Ver vuestro precio</a></div>
+    </div>
+    <div><svg class="hem" id="hem" viewBox="0 0 400 226" role="img" aria-label="Hemiciclo con un asiento por persona de la asociación"></svg><p class="cap" id="cap"></p></div>
+  </div>
+</div></header>
+
+<main>
+<section class="band soft" id="probar"><div class="in">
+  <h2>Cuatro problemas de cada mes, resueltos con un toque</h2>
+  <p class="lead">Toca los botones: funciona. Los nombres y las cifras son de ejemplo.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="pan" id="pan" role="tabpanel"></div>
+</div></section>
+
+<section class="band" id="horas"><div class="in">
+  <h2>¿Cuántas horas se os van en gestionar?</h2>
+  <p class="lead">Son horas de voluntariado que no van a vuestra causa. Estas cifras son de ejemplo: cambia las horas al mes por las vuestras.</p>
+  <div class="hr"><div id="hs"></div>
+    <div class="tot"><p>Al año, en papeleo</p><p class="big" id="ht"></p><p id="hd"></p><p class="mt" style="font-size:14.5px">La cuenta sale de las horas que pongas tú. No es una promesa de ahorro: es lo que hay en juego.</p></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="roles"><div class="in">
+  <h2>Entra en la demo completa y mira lo que vería cada persona</h2>
+  <p class="lead">Es una asociación inventada, el Colectivo Barrio Vivo. Toca lo que quieras: no se rompe nada.</p>
+  <div class="g3">
+    <div><h3>Presidencia y junta</h3><ul><li>Socios, cuotas, avisos y actividades</li><li>Reuniones de junta, actas y tareas</li><li>Pagos grandes con más de una firma</li><li>Equipos de trabajo e inventario</li></ul><p class="cr">coordinacion@barriovivo.example<br>Contraseña: barriovivo2027</p><a class="b f" href="demo/admin.html">Entrar como junta</a></div>
+    <div><h3>Tesorería</h3><ul><li>Libro de caja, de banco y de efectivo</li><li>Presupuesto frente a gasto real</li><li>Subvenciones y sus justificantes</li><li>Cuentas anuales para la asamblea</li></ul><p class="cr">omar@barriovivo.example<br>Contraseña: tesoreria2027</p><a class="b" href="demo/tesoreria.html">Entrar como tesorería</a></div>
+    <div><h3>Cada socio y socia</h3><ul><li>Su cuota y los avisos</li><li>Votar, proponer y delegar el voto</li><li>Apuntarse a actividades</li><li>Los documentos que la junta comparte</li></ul><p class="cr">Usuario: alex<br>Contraseña: 000</p><a class="b" href="demo/socio.html">Entrar como socio</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="precio"><div class="in">
+  <h2>Lo que os costaría</h2>
+  <p class="lead"><label for="num2">Para <b data-n></b>, eliges entre dos formas de pagar.</label></p>
+  <input type="range" id="num2" min="10" max="150" value="40" style="max-width:520px">
+  <div class="pr">
+    <div><h3>Cuota</h3><div class="chips" id="per"><button data-p="m">Cada mes</button><button data-p="a">Cada año, −20 %</button></div><p class="big" id="pa"></p><p id="pas"></p><p class="sm" id="pac"></p></div>
+    <div><h3>Un solo pago por 3 años</h3><p class="big" id="pb"></p><p id="pbs"></p><p class="sm" id="pbc"></p></div>
+  </div>
+  <div class="cmp" id="cmp"></div>
+  <p class="mt sm" id="iva"></p>
+</div></section>
+
+<section class="band soft" id="preguntas"><div class="in">
+  <h2>Lo que preguntará vuestra junta</h2>
+  <div class="qa">
+    <div><h3>¿Está ya funcionando?</h3><p>Hoy es una demo que puedes usar de principio a fin, con datos inventados que se guardan en tu navegador. El servidor, las cuentas de cada persona, los envíos de correo y la remesa para el banco se ponen en marcha para el uso real. El alcance y el plazo se acuerdan contigo antes de contratar.</p></div>
+    <div><h3>¿Por qué entrar ahora?</h3><p>Porque llegáis cuando todavía se está dando forma a la herramienta. Lo que necesite vuestra asociación se puede hablar desde el principio con quien la hace.</p></div>
+    <div><h3>¿Hay que empezar de cero?</h3><p>No. La lista de socios se importa pegando una hoja con nombre, correo y grupo. El extracto del banco también se importa, y los movimientos se clasifican solos para que los reviséis.</p></div>
+    <div><h3>¿Y quien no se maneja con el ordenador?</h3><p>Puede delegar su voto en otra persona y pagar la cuota en mano o por transferencia: la tesorería la marca como pagada.</p></div>
+    <div><h3>¿Quién ve las cuentas y los documentos?</h3><p>La junta decide si cada documento es solo suyo o de toda la asociación. Tesorería lleva las cuentas, y la zona de la junta no la ve nadie más.</p></div>
+    <div><h3>¿Hay permanencia?</h3><p>La cuota mensual tiene 12 meses de permanencia. Con el pago único no hay cuotas: el soporte es gratis el primer año y después es opcional.</p></div>
+  </div>
+</div></section>
+
+<section class="band fin" id="hablar"><div class="in">
+  <div class="fg">
+    <div><h2>Llévalo a la próxima junta</h2><p class="lead">Te dejamos el texto escrito con vuestros datos. Cópialo para el grupo de la junta o mándanoslo para que te enseñemos la herramienta.</p>
+      <p class="mt">Escríbenos a<br><a href="mailto:hola@factorialab.es" style="font-size:22px;font-weight:650">hola@factorialab.es</a></p></div>
+    <div><div class="chips" id="dest"><button data-d="j">Para mi junta</button><button data-d="l">Para Factoría Lab</button></div>
+      <p id="txt"></p>
+      <div class="row"><button class="f" id="cop">Copiar el texto</button><a class="b" id="mail" href="mailto:hola@factorialab.es">Abrir en el correo</a></div><p class="sm mt" id="copm" role="status"></p></div>
+  </div>
+  <footer><img src="logo-negativo.svg" alt="Factoría Lab"><p class="sm">Escaño 0 es una herramienta de Factoría Lab, una marca de Factoría Estudio. Precios sin IVA.</p></footer>
+</div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const eur=(n,d)=>n.toLocaleString('es-ES',{minimumFractionDigits:d??(n%1?2:0),maximumFractionDigits:d??2,useGrouping:'always'})+' €';
+let S={nom:'',n:40,per:'m',dest:'j',tab:'cuotas',h:[3,2,4,2,3]};
+try{const g=JSON.parse(localStorage.getItem('e0-dossier'));if(g)S={...S,...g}}catch(e){}
+const save=()=>{try{localStorage.setItem('e0-dossier',JSON.stringify(S))}catch(e){}};
+const who=()=>S.nom.trim()||'Vuestra asociación';
+
+// Hemiciclo: un asiento por persona. col(i) da el color de cada uno
+function hemi(n,col,zero,ztxt){
+  const R=Math.max(2,Math.round(Math.sqrt(n/3.4))),r0=62,r1=186,rad=[...Array(R)].map((_,i)=>R<2?r1:r0+(r1-r0)*i/(R-1)),sum=rad.reduce((a,b)=>a+b,0);
+  const c=rad.map(r=>Math.floor(n*r/sum));let k=n-c.reduce((a,b)=>a+b,0);for(let i=R-1;k>0;i=(i+R-1)%R){c[i]++;k--}
+  const gap=(r1-r0)/(R-1),s=Math.min(26,gap*.76,...rad.map((r,i)=>c[i]>1?Math.PI*r/(c[i]-1)*.8:99));
+  const p=[];rad.forEach((r,i)=>{for(let j=0;j<c[i];j++){const a=c[i]>1?j/(c[i]-1):.5;p.push([a,r])}});
+  p.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+  return p.map(([a,r],i)=>{const t=Math.PI*(1-a);return `<rect x="${(200+r*Math.cos(t)-s/2).toFixed(1)}" y="${(200-r*Math.sin(t)-s/2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" transform="rotate(${(a*180-90).toFixed(1)} ${(200+r*Math.cos(t)).toFixed(1)} ${(200-r*Math.sin(t)).toFixed(1)})" fill="${col(i)}"/>`}).join('')
+   +`<rect x="177" y="173" width="46" height="46" fill="${zero}"/><text x="200" y="207" text-anchor="middle" font-size="31" font-weight="700" fill="${ztxt}" font-family="Inter,Arial,sans-serif">0</text>`;
+}
+
+// Precios vigentes, sin IVA
+const T=[{t:'Menos de 25 personas',m:6.99,l:129,s:2.5},{t:'De 25 a 50 personas',m:19.99,l:399,s:4.5},{t:'De 51 a 100 personas',m:27.55,l:549,s:8},{t:'Más de 100 personas',m:39.95,l:799,s:12}];
+const tier=()=>T[S.n<25?0:S.n<=50?1:S.n<=100?2:3];
+const cost=()=>{const t=tier();return{m3:t.m*36,a:t.m*12*.8,a3:t.m*36*.8,l3:t.l+t.s*24}};
+
+function precio(){
+  const t=tier(),c=cost(),an=S.per==='a',tot=an?c.a3:c.m3;
+  document.querySelectorAll('#per button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.per));
+  $('pa').textContent=an?eur(c.a,2)+' al año':eur(t.m,2)+' al mes';
+  $('pas').textContent=an?'Pagas el año entero de una vez, con un 20 % de descuento.':'Con 12 meses de permanencia.';
+  $('pac').textContent=t.t+'. Sale a '+eur((an?c.a/12:t.m)/S.n,2)+' por persona al mes.';
+  $('pb').textContent=eur(t.l);
+  $('pbs').textContent='Soporte gratis el primer año. Después, si lo queréis, '+eur(t.s,2)+' al mes.';
+  $('pbc').textContent=t.t+'. Con soporte los tres años, sale a '+eur(c.l3/36/S.n,2)+' por persona al mes.';
+  $('cmp').innerHTML=[['Cuota '+(an?'anual':'mensual')+' durante 3 años',tot,''],['Pago único con soporte los 3 años',c.l3,'w']].map(([a,v,k])=>`<div class="${k}"><span>${a}<b>${eur(v,2)}</b></span><i style="width:${v/c.m3*100}%"></i></div>`).join('')+`<p><b>Con el pago único ahorráis ${eur(tot-c.l3,2)} en tres años.</b></p>`;
+  $('iva').textContent='A todos los precios se les suma el 21 % de IVA. Con IVA, los tres años serían '+eur(tot*1.21,2)+' con la cuota y '+eur(c.l3*1.21,2)+' con el pago único.';
+}
+
+// Prueba interactiva
+const TAB={cuotas:'Cuotas',voto:'Votación',cuentas:'Cuentas',avisos:'Avisos'};
+const G=[['Marta Rey',1],['Lucía Prado',1],['Nerea Ibáñez',0],['Pablo Couto',1],['Rosa Méndez',0]].map(([n,p])=>({n,p,r:0}));
+let vote=null,just=false,grp=0,sent=false;
+const quo=()=>Math.ceil(S.n*.3);
+const V={
+ cuotas(){const pag=G.filter(x=>x.p).length,pen=G.length-pag,noR=G.some(x=>!x.p&&!x.r);
+  return [`<p class="sm">Cuota anual de ejemplo: 15 €</p><p class="big">${pag*15} € de ${G.length*15} €</p><div class="pb"><i style="width:${pag/G.length*100}%"></i></div>${G.map((x,i)=>`<div class="li"><span>${x.n}<small>${x.p?'Al día':x.r?'Recordatorio enviado':'Pendiente'}</small></span>${x.p?'<span class="okk">Pagada</span>':`<button data-a="pag" data-i="${i}">Marcar pagada</button>`}</div>`).join('')}<div class="mt"><button class="f" data-a="rec" ${noR?'':'disabled'}>${!pen?'Todo cobrado':noR?`Recordar a ${pen===1?'quien falta':'las '+pen+' pendientes'}`:'Recordatorio enviado'}</button></div>`,
+  'Sabes quién falta sin preguntar a nadie','Un recordatorio llega solo a quien debe la cuota. Las domiciliadas se agrupan en una remesa y lo cobrado se apunta en las cuentas.']},
+ voto(){const q=quo(),base=Math.max(1,q-1),si=Math.ceil(base*.6),no=base-si,v=base+(vote?1:0),c=[si+(vote==='Sí'),no+(vote==='No'),+(vote==='Abstención')];
+  const cl=i=>i<c[0]?'var(--ok)':i<c[0]+c[1]?'#e5484d':i<v?'#8c8c93':'var(--line)';
+  return [`<h3>¿Aprobamos el presupuesto de fiestas?</h3><svg class="hem" viewBox="0 0 400 226" style="max-width:360px;margin:16px auto" role="img" aria-label="Han votado ${v} de ${S.n} personas">${hemi(S.n,cl,'var(--or)','#0b0b0c')}</svg><p><b>${v} de ${S.n}</b> han votado. Sí: ${c[0]}, no: ${c[1]}${c[2]?', abstención: 1':''}.</p><div class="pb"><i style="width:${v/S.n*100}%"></i><b style="left:${q/S.n*100}%"></b></div><p class="sm">${v>=q?'Hay quórum: ya son '+q+', el 30 % que se pide en este ejemplo.':'Falta un voto para el quórum, que en este ejemplo es el 30 %: '+q+'.'}</p><div class="chips mt">${['Sí','No','Abstención'].map(o=>`<button data-a="vot" data-i="${o}" aria-pressed="${vote===o}">${o}</button>`).join('')}</div>`,
+  vote?'Tu voto ha dado el quórum':'Vota: solo falta una persona','Se vota desde el móvil, también quien no puede ir a la asamblea. El recuento y el quórum se calculan solos, y quien prefiera puede delegar su voto.']},
+ cuentas(){const m=[['Remesa de cuotas',70,1],['Subvención del Ayuntamiento',1200,1],['Alquiler del local',-600,1],['Escenario de la fiesta',-650,just]],s=1960+m.reduce((a,x)=>a+x[1],0);
+  return [`<p class="sm">Saldo en banco y caja</p><p class="big">${eur(s)}</p><div class="mt">${m.map(x=>`<div class="li"><span>${x[0]}<small>${x[1]>0?'Ingreso':x[2]?'Gasto con factura':'Gasto sin factura'}</small></span><b>${x[1]>0?'+':'−'}${eur(Math.abs(x[1]))}</b></div>`).join('')}</div><div class="mt">${just?'<span class="okk">Todo justificado. Listo para enseñar en la asamblea.</span>':'<button class="f" data-a="jus">Adjuntar la factura del escenario</button>'}</div>`,
+  'Cuentas que se explican solas en la asamblea','Cada gasto lleva su factura y su proyecto. Si falta un justificante, te avisa antes de que caduque el plazo de la subvención.']},
+ avisos(){const g=[['Toda la asociación',S.n],['Junta directiva',5],['Cuota pendiente',Math.max(1,Math.round(S.n*.2))]];
+  return [`<p class="sm">¿A quién se lo mandas?</p><div class="chips mt">${g.map((x,i)=>`<button data-a="grp" data-i="${i}" aria-pressed="${grp===i}">${x[0]} · ${x[1]}</button>`).join('')}</div><div class="msg"><p class="sm">${esc(who())}</p><h3 style="margin:6px 0;overflow-wrap:anywhere">${['Asamblea el jueves a las 18:00','Reunión de junta el lunes','Tu cuota está pendiente'][grp]}</h3><p>${['Si no puedes venir, vota o delega tu voto desde Escaño 0.','Orden del día: cuentas del trimestre y fiestas.','Puedes pagarla por domiciliación, transferencia o en el local.'][grp]}</p></div><div class="mt row"><button class="f" data-a="env" ${sent?'disabled':''}>Enviar a ${g[grp][1]} personas</button>${sent?`<span class="okk">Enviado en esta simulación</span>`:''}</div>`,
+  'El aviso importante deja de perderse en WhatsApp','Eliges a quién le toca y le llega por correo. También queda en su portada cuando entra, así que nadie tiene que buscarlo entre mensajes.']}
+};
+function prueba(){
+  $('tabs').innerHTML=Object.entries(TAB).map(([k,t])=>`<button role="tab" data-t="${k}" id="t-${k}" aria-controls="pan" aria-selected="${k===S.tab}">${t}</button>`).join('');
+  const [a,h,p]=(V[S.tab]||V.cuotas)();
+  $('pan').setAttribute('aria-labelledby','t-'+S.tab);
+  $('pan').innerHTML=`<div>${a}</div><div class="say"><h3>${h}</h3><p>${p}</p></div>`;
+}
+
+const H=[['Cobrar y perseguir cuotas','Lista al día, recordatorios y remesas.'],['Contestar quién ha pagado y quién no','Cada persona ve su cuota al entrar.'],['Cuadrar cuentas y buscar facturas','Libro de caja con la factura adjunta.'],['Convocar, avisar y confirmar asistencia','Avisos por grupo y confirmación en la asamblea.'],['Actas, memoria y papeles de subvenciones','La memoria anual se monta con lo que ya habéis apuntado.']];
+function horas(){
+  $('hs').innerHTML=H.map((x,i)=>`<div class="h"><div><h3>${x[0]}</h3><p>${x[1]}</p></div><div class="st"><button data-h="${i}" data-d="-1" aria-label="Menos horas: ${x[0]}">−</button><output>${S.h[i]} h</output><button data-h="${i}" data-d="1" aria-label="Más horas: ${x[0]}">+</button></div></div>`).join('');
+  const t=S.h.reduce((a,b)=>a+b,0)*12;$('ht').textContent=t+' h';$('hd').textContent='Equivale a '+(t/8).toLocaleString('es-ES',{maximumFractionDigits:0})+' jornadas de ocho horas.';
+}
+
+function texto(){
+  const t=tier(),c=cost(),n=S.nom.trim(),h=S.h.reduce((a,b)=>a+b,0)*12;
+  document.querySelectorAll('#dest button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.dest));
+  const x=S.dest==='j'
+  ?`Hola a todos y todas:\n\nHe visto una herramienta para la asociación que se llama Escaño 0. Reúne cuotas, cuentas, avisos, votaciones y documentos en un solo sitio.\n\nPara ${S.n} personas costaría ${eur(t.m,2)} al mes, o un solo pago de ${eur(t.l)} por 3 años (más IVA). En tres años, con soporte incluido, el pago único sale por ${eur(c.l3,2)} frente a ${eur(c.m3,2)} de la cuota mensual.\n\nAhora mismo es una demo que se puede probar. ¿Lo vemos en la próxima reunión?`
+  :`Hola:\n\n${n?'Os escribo de '+n+'. Somos':'Somos una asociación de'} ${S.n} personas y hemos visto el dossier de Escaño 0.\n\n${String(S.h)==='3,2,4,2,3'?'':`Calculamos que dedicamos unas ${h} horas al año a la gestión. `}Nos gustaría ver la herramienta con vosotros y saber plazos y condiciones para empezar.\n\nGracias.`;
+  $('txt').textContent=x;
+  $('mail').href='mailto:'+(S.dest==='l'?'hola@factorialab.es':'')+'?subject='+encodeURIComponent(S.dest==='l'?'Escaño 0'+(n?' para '+n:''):'Una herramienta para la asociación')+'&body='+encodeURIComponent(x);
+}
+function todo(){
+  document.querySelectorAll('[data-n]').forEach(e=>e.textContent=S.n+' personas'+(S.n>=150?' o más':''));
+  $('num').value=$('num2').value=S.n;
+  $('hem').innerHTML=hemi(S.n,i=>i%3===1?'#fff':'#0b0b0c','#fff','#0b0b0c');
+  $('cap').textContent=S.nom.trim()?S.nom.trim()+': '+S.n+' personas, cada una con su sitio':S.n+' personas, cada una con su sitio';
+  precio();prueba();horas();texto();save();
+}
+$('nom').value=S.nom;
+$('nom').addEventListener('input',e=>{S.nom=e.target.value;todo()});
+for(const i of['num','num2'])$(i).addEventListener('input',e=>{S.n=+e.target.value;todo()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;let foco=null;
+  if(d.t){S.tab=d.t;prueba();foco='t-'+d.t}
+  else if(d.p){S.per=d.p;precio()}
+  else if(b.id==='cop'){const ok=()=>$('copm').textContent='Copiado. Pégalo donde quieras.',no=()=>$('copm').textContent='No se ha podido copiar. Mantén pulsado el texto para seleccionarlo.';try{navigator.clipboard.writeText($('txt').textContent).then(ok,no)}catch(x){no()}return}
+  else if(d.h!==undefined){const i=+d.h;S.h[i]=Math.max(0,Math.min(40,S.h[i]+ +d.d));horas();texto();document.querySelector(`[data-h="${i}"][data-d="${d.d}"]`).focus({preventScroll:true})}
+  else if(d.d){S.dest=d.d;texto();$('copm').textContent=''}
+  else if(d.a){
+    if(d.a==='pag')G[d.i].p=1;if(d.a==='rec')G.forEach(x=>{if(!x.p)x.r=1});if(d.a==='vot')vote=d.i;if(d.a==='jus')just=true;if(d.a==='grp'){grp=+d.i;sent=false}if(d.a==='env')sent=true;
+    prueba();const f=$('pan').querySelector(d.i!==undefined?`[data-a="${d.a}"][data-i="${d.i}"]`:'button');f&&f.focus({preventScroll:true})}
+  if(foco)$(foco).focus({preventScroll:true});save();
+});
+$('tabs').addEventListener('keydown',e=>{const k=Object.keys(TAB),m={ArrowRight:1,ArrowLeft:-1}[e.key];if(m){S.tab=k[(k.indexOf(S.tab)+m+k.length)%k.length];prueba();$('t-'+S.tab).focus()}});
+todo();
+}
+</script>
+</body>
+</html>
