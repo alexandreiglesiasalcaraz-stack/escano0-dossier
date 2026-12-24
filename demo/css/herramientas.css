@@ -408,12 +408,12 @@ main a.hub-go:hover { filter: brightness(1.08); }
 #adm-view, #adm-view .scroll { min-width: 0; max-width: 100%; }
 #adm-view .scroll { overflow-x: auto; }
 
-/* ---------- Escaño 0 ---------- */
-.hz-e0 { --hz: #E8590C; --hz-2: #CC4A06; --hz-suave: #FFEFE5; --hz-glow: rgba(232, 89, 12, .26); --hz-txt: #FFFFFF; }
-:root[data-tema="oscuro"] .hz-e0 { --hz: #FF8A4C; --hz-2: #FF7433; --hz-suave: rgba(255, 138, 76, .12); --hz-glow: rgba(255, 138, 76, .28); --hz-txt: #0B0B0C; }
-.foot .herramientas .e0 { --c: #E8590C; } :root[data-tema="oscuro"] .foot .herramientas .e0 { --c: #FF8A4C; }
-.hub-card.e0, .hub-strip .e0, .e0 { --c: #E8590C; }
-:root[data-tema="oscuro"] .hub-card.e0, :root[data-tema="oscuro"] .hub-strip .e0 { --c: #FF8A4C; }
+/* ---------- Clic ---------- */
+.hz-e0 { --hz: #E56700; --hz-2: #B35200; --hz-suave: #FFF1E0; --hz-glow: rgba(229, 103, 0, .26); --hz-txt: #FFFFFF; }
+:root[data-tema="oscuro"] .hz-e0 { --hz: #FF9A3D; --hz-2: #FF8A1F; --hz-suave: rgba(255, 154, 61, .12); --hz-glow: rgba(255, 154, 61, .28); --hz-txt: #0B0B0C; }
+.foot .herramientas .e0 { --c: #E56700; } :root[data-tema="oscuro"] .foot .herramientas .e0 { --c: #FF9A3D; }
+.hub-card.e0, .hub-strip .e0, .e0 { --c: #E56700; }
+:root[data-tema="oscuro"] .hub-card.e0, :root[data-tema="oscuro"] .hub-strip .e0 { --c: #FF9A3D; }
 .hz-e0 .hz-logo i { font-weight: 800; }
 .e0-bar { height: 6px; background: var(--line); margin-top: 6px; } .e0-bar i { display: block; height: 100%; background: var(--hz); }
 .e0-salud { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
@@ -471,7 +471,7 @@ main a.hub-go:hover { filter: brightness(1.08); }
 .top nav a[aria-current="true"]:not(.btn) { color: var(--ink); border-bottom-color: var(--senal); }
 @media (max-width: 1000px) { .top nav a[aria-current="true"]:not(.btn) { border-bottom-color: var(--line); color: var(--senal); } }
 
-/* Escaño 0 · zonas de contabilidad, participación y documentos */
+/* Clic · zonas de contabilidad, participación y documentos */
 .e0-sub { margin: 18px 0 16px; }
 .e0-pp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
 .e0-pp em { font: 500 14px var(--mono); font-style: normal; } .e0-pp small { color: var(--muted); font-size: 12px; }
@@ -585,7 +585,7 @@ main a.hub-go:hover { filter: brightness(1.08); }
 .rc-err { color: #c0262d; } :root[data-tema="oscuro"] .rc-err { color: #ff8a8a; }
 .rc-filtros, .rc-dlg { --hz: var(--senal); --hz-suave: var(--senal-suave); --hz-2: var(--senal); }
 
-/* Escaño 0 · gráfico, junta y acceso de socia */
+/* Clic · gráfico, junta y acceso de socia */
 .e0-chart { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; height: 170px; align-items: end; padding-top: 8px; }
 .e0-chart > div { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 2px; height: 100%; align-items: end; }
 .e0-chart span { display: block; min-height: 1px; } .e0-chart .i { background: var(--hz); } .e0-chart .g { background: var(--ink-2); opacity: .45; }

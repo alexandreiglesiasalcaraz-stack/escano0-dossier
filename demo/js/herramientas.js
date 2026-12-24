@@ -5,7 +5,7 @@
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const eur = (n, dec = 0) => (Number(n) || 0).toLocaleString('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: 'always' });
-  const leer = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const leer = (k, d) => { try { const v = JSON.parse((localStorage.getItem(k) || 'null').replace(/Esca\u00f1o 0/g, 'Clic')); return v == null ? d : v; } catch (e) { return d; } };
   const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const fecha = s => { if (!s) return '—'; const d = new Date(String(s).slice(0, 10) + 'T12:00:00'); return isNaN(d) ? esc(s) : `${d.getDate()} ${MES[d.getMonth()]} ${d.getFullYear()}`; };
@@ -47,7 +47,7 @@
   const num = s => { if (typeof s === 'number') return s; s = String(s ?? '').replace(/[€\s]/g, ''); if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(/,/g, ''); const n = parseFloat(s); return isNaN(n) ? 0 : n; };
   const fechaIso = s => { s = String(s || '').trim(); let m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/); if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; m = s.match(/^\d{4}-\d{2}-\d{2}/); return m ? m[0] : ''; };
 
-  const OTRAS = [['facturacero', 'Factura Cero'], ['subvenciona', 'Subvenciona'], ['letrapequena', 'Letra Pequeña'], ['aldia', 'Al Día'], ['ensayo', 'Ensayo'], ['transgestion', 'Transgestión'], ['escano', 'Escaño 0'], ['noventa', 'Noventa']];
+  const OTRAS = [['facturacero', 'Factura Cero'], ['subvenciona', 'Subvenciona'], ['letrapequena', 'Letra Pequeña'], ['aldia', 'Al Día'], ['ensayo', 'Ensayo'], ['transgestion', 'Transgestión'], ['escano', 'Clic'], ['noventa', 'Noventa']];
 
 
   /* Pantalla de acceso. opts: { id, root, badge, titulo (HTML), lead, feats: [[b, texto]], abrir() }

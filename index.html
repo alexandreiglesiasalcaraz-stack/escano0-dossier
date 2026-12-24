@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Escaño 0 para tu asociación</title>
-<meta name="claude:search" content="Dossier interactivo de Escaño 0, una plataforma para gestionar asociaciones. Quien lo lee pone el nombre y el tamaño de su asociación, prueba cuotas, votaciones, cuentas y avisos, calcula las horas de gestión y compara precios. Portada naranja con un hemiciclo de asientos. Incluye una demo con datos ficticios.">
+<title>Clic para tu asociación</title>
+<meta name="claude:search" content="Dossier interactivo de Clic, una plataforma para gestionar asociaciones. Quien lo lee pone el nombre y el tamaño de su asociación, prueba cuotas, votaciones, cuentas y avisos, calcula las horas de gestión y compara precios. Portada naranja con un hemiciclo de asientos. Incluye una demo con datos ficticios.">
 <meta name="description" content="Cuotas, cuentas, avisos y asambleas de tu asociación en un solo sitio.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="demo/css/fonts.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111113);--soft:light-dark(#f4f4f1,#1b1b1e);--card:light-dark(#fff,#232327);--ink:light-dark(#0b0b0c,#fff);--ink2:light-dark(#45454b,#c9c9cc);--line:light-dark(#d9d9d4,#3b3b41);--or:#f26a1b;--ortx:light-dark(#b8420a,#ff8f4d);--ok:light-dark(#0a7a4b,#4fd39a);--k:#0b0b0c}
-@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--soft:#f4f4f1;--card:#fff;--ink:#0b0b0c;--ink2:#45454b;--line:#d9d9d4;--ortx:#b8420a;--ok:#0a7a4b}}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111113);--soft:light-dark(#f4f4f1,#1b1b1e);--card:light-dark(#fff,#232327);--ink:light-dark(#0b0b0c,#fff);--ink2:light-dark(#45454b,#c9c9cc);--line:light-dark(#d9d9d4,#3b3b41);--or:#EC6F0B;--ortx:light-dark(#A85000,#FF9F45);--ok:light-dark(#0a7a4b,#4fd39a);--k:#0b0b0c}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--soft:#f4f4f1;--card:#fff;--ink:#0b0b0c;--ink2:#45454b;--line:#d9d9d4;--ortx:#A85000;--ok:#0a7a4b}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
@@ -49,7 +49,7 @@ svg.hem{width:100%;height:auto;display:block;overflow:visible}svg rect{transitio
 
 .nr{display:grid;grid-template-columns:minmax(0,1fr) auto}
 #port{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:#0b0b0c;color:#fff;display:flex;overflow-y:auto;padding:24px max(5vw,20px)}#port[hidden]{display:none}
-#port>div{margin:auto;width:100%;max-width:640px;text-align:center}#port p{margin:0 auto}#port h2{font-size:clamp(36px,9vw,72px);max-width:none;margin:10px 0 24px;color:#ff8f4d}#port svg{max-width:440px;margin:0 auto 20px;max-height:38vh}#port .pp{font-size:19px;font-weight:600}
+#port>div{margin:auto;width:100%;max-width:640px;text-align:center}#port p{margin:0 auto}#port h2{font-size:clamp(36px,9vw,72px);max-width:none;margin:10px 0 24px;color:#FF9F45}#port svg{max-width:440px;margin:0 auto 20px;max-height:38vh}#port .pp{font-size:19px;font-weight:600}
 #port .row{justify-content:center;margin-top:24px}#port button{border-color:#fff;color:#fff}#port .f{background:var(--or);border-color:var(--or);color:#0b0b0c}
 
 /* Prueba */
@@ -94,17 +94,17 @@ svg.hem{width:100%;height:auto;display:block;overflow:visible}svg rect{transitio
 </head>
 <body>
 <div id="port" role="dialog" aria-modal="true" aria-labelledby="pn" hidden><div>
-  <p>Escaño 0, preparado para</p><h2 id="pn"></h2>
+  <p>Clic, preparado para</p><h2 id="pn"></h2>
   <svg class="hem" id="ph" viewBox="0 0 400 226" aria-hidden="true"></svg>
   <p class="pp" id="pp"></p>
   <div class="row"><button class="f" id="pok">Ver nuestro dossier</button><button id="pno">Cambiar el nombre</button></div>
 </div></div>
 <header class="hero band"><div class="in">
-  <div class="bar"><span class="mk"><i>0</i>Escaño 0</span><img src="logo-positivo.svg" alt="Factoría Lab"></div>
+  <div class="bar"><span class="mk"><i>C</i>Clic</span><img src="logo-positivo.svg" alt="Factoría Lab"></div>
   <div class="hg">
     <div>
       <h1 id="tit">Presidir no es perseguir cuotas.</h1>
-      <p class="lead">Escaño 0 reúne las cuotas, las cuentas, los avisos y las asambleas de tu asociación en un solo sitio. Dinos quiénes sois y este dossier se adapta a vosotros.</p>
+      <p class="lead">Clic reúne las cuotas, las cuentas, los avisos y las asambleas de tu asociación en un solo sitio. Dinos quiénes sois y este dossier se adapta a vosotros.</p>
       <div class="set">
         <div><label for="nom">Nombre de tu asociación</label><div class="nr"><input type="text" id="nom" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Escríbelo aquí"><button class="f" id="poner">Ponerlo</button></div><p id="eco" role="status"></p></div>
         <div><label for="num">¿Cuántas personas sois? <span class="n" data-n></span></label><input type="range" id="num" min="10" max="150" value="40"></div>
@@ -173,7 +173,7 @@ svg.hem{width:100%;height:auto;display:block;overflow:visible}svg rect{transitio
       <p id="txt"></p>
       <div class="row"><button class="f" id="cop">Copiar el texto</button><a class="b" id="mail" href="mailto:hola@factorialab.es">Abrir en el correo</a></div><p class="sm mt" id="copm" role="status"></p></div>
   </div>
-  <footer><img src="logo-negativo.svg" alt="Factoría Lab"><p class="sm">Escaño 0 es una herramienta de Factoría Lab, una marca de Factoría Estudio. Precios sin IVA.</p></footer>
+  <footer><img src="logo-negativo.svg" alt="Factoría Lab"><p class="sm">Clic es una herramienta de Factoría Lab, una marca de Factoría Estudio. Precios sin IVA.</p></footer>
 </div></section>
 </main>
 
@@ -194,7 +194,7 @@ function hemi(n,col,zero,ztxt){
   const p=[];rad.forEach((r,i)=>{for(let j=0;j<c[i];j++){const a=c[i]>1?j/(c[i]-1):.5;p.push([a,r])}});
   p.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
   return p.map(([a,r],i)=>{const t=Math.PI*(1-a);return `<rect x="${(200+r*Math.cos(t)-s/2).toFixed(1)}" y="${(200-r*Math.sin(t)-s/2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" transform="rotate(${(a*180-90).toFixed(1)} ${(200+r*Math.cos(t)).toFixed(1)} ${(200-r*Math.sin(t)).toFixed(1)})" fill="${col(i)}"/>`}).join('')
-   +`<rect x="177" y="173" width="46" height="46" fill="${zero}"/><text x="200" y="207" text-anchor="middle" font-size="31" font-weight="700" fill="${ztxt}" font-family="Inter,Arial,sans-serif">0</text>`;
+   +`<rect x="177" y="173" width="46" height="46" fill="${zero}"/><text x="200" y="207" text-anchor="middle" font-size="31" font-weight="700" fill="${ztxt}" font-family="Inter,Arial,sans-serif">C</text>`;
 }
 
 // Precios vigentes, sin IVA
@@ -232,7 +232,7 @@ const V={
   return [`<p class="sm">Saldo en banco y caja</p><p class="big">${eur(s)}</p><div class="mt">${m.map(x=>`<div class="li"><span>${x[0]}<small>${x[1]>0?'Ingreso':x[2]?'Gasto con factura':'Gasto sin factura'}</small></span><b>${x[1]>0?'+':'−'}${eur(Math.abs(x[1]))}</b></div>`).join('')}</div><div class="mt">${just?'<span class="okk">Todo justificado. Listo para enseñar en la asamblea.</span>':'<button class="f" data-a="jus">Adjuntar la factura del escenario</button>'}</div>`,
   'Cuentas que se explican solas en la asamblea','Cada gasto lleva su factura y su proyecto. Si falta un justificante, te avisa antes de que caduque el plazo de la subvención.']},
  avisos(){const g=[['Toda la asociación',S.n],['Junta directiva',5],['Cuota pendiente',Math.max(1,Math.round(S.n*.2))]];
-  return [`<p class="sm">¿A quién se lo mandas?</p><div class="chips mt">${g.map((x,i)=>`<button data-a="grp" data-i="${i}" aria-pressed="${grp===i}">${x[0]} · ${x[1]}</button>`).join('')}</div><div class="msg"><p class="sm">${esc(who())}</p><h3 style="margin:6px 0;overflow-wrap:anywhere">${['Asamblea el jueves a las 18:00','Reunión de junta el lunes','Tu cuota está pendiente'][grp]}</h3><p>${['Si no puedes venir, vota o delega tu voto desde Escaño 0.','Orden del día: cuentas del trimestre y fiestas.','Puedes pagarla por domiciliación, transferencia o en el local.'][grp]}</p></div><div class="mt row"><button class="f" data-a="env" ${sent?'disabled':''}>Enviar a ${g[grp][1]} personas</button>${sent?`<span class="okk">Enviado en esta simulación</span>`:''}</div>`,
+  return [`<p class="sm">¿A quién se lo mandas?</p><div class="chips mt">${g.map((x,i)=>`<button data-a="grp" data-i="${i}" aria-pressed="${grp===i}">${x[0]} · ${x[1]}</button>`).join('')}</div><div class="msg"><p class="sm">${esc(who())}</p><h3 style="margin:6px 0;overflow-wrap:anywhere">${['Asamblea el jueves a las 18:00','Reunión de junta el lunes','Tu cuota está pendiente'][grp]}</h3><p>${['Si no puedes venir, vota o delega tu voto desde Clic.','Orden del día: cuentas del trimestre y fiestas.','Puedes pagarla por domiciliación, transferencia o en el local.'][grp]}</p></div><div class="mt row"><button class="f" data-a="env" ${sent?'disabled':''}>Enviar a ${g[grp][1]} personas</button>${sent?`<span class="okk">Enviado en esta simulación</span>`:''}</div>`,
   'El aviso importante deja de perderse en WhatsApp','Eliges a quién le toca y le llega por correo. También queda en su portada cuando entra, así que nadie tiene que buscarlo entre mensajes.']}
 };
 function prueba(){
@@ -252,10 +252,10 @@ function texto(){
   const t=tier(),c=cost(),n=S.nom.trim(),h=S.h.reduce((a,b)=>a+b,0)*12;
   document.querySelectorAll('#dest button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.dest));
   const x=S.dest==='j'
-  ?`Hola a todos y todas:\n\nHe visto una herramienta para ${n||'la asociación'} que se llama Escaño 0. Reúne cuotas, cuentas, avisos, votaciones y documentos en un solo sitio.\n\nPara ${S.n} personas costaría ${eur(t.m,2)} al mes, o un solo pago de ${eur(t.l)} por 3 años (más IVA). En tres años, con soporte incluido, el pago único sale por ${eur(c.l3,2)} frente a ${eur(c.m3,2)} de la cuota mensual.\n\nAhora mismo es una demo que se puede probar. ¿Lo vemos en la próxima reunión?`
-  :`Hola:\n\n${n?'Os escribo de '+n+'. Somos':'Somos una asociación de'} ${S.n} personas y hemos visto el dossier de Escaño 0.\n\n${String(S.h)==='3,2,4,2,3'?'':`Calculamos que dedicamos unas ${h} horas al año a la gestión. `}Nos gustaría ver la herramienta con vosotros y saber plazos y condiciones para empezar.\n\nGracias.`;
+  ?`Hola a todos y todas:\n\nHe visto una herramienta para ${n||'la asociación'} que se llama Clic. Reúne cuotas, cuentas, avisos, votaciones y documentos en un solo sitio.\n\nPara ${S.n} personas costaría ${eur(t.m,2)} al mes, o un solo pago de ${eur(t.l)} por 3 años (más IVA). En tres años, con soporte incluido, el pago único sale por ${eur(c.l3,2)} frente a ${eur(c.m3,2)} de la cuota mensual.\n\nAhora mismo es una demo que se puede probar. ¿Lo vemos en la próxima reunión?`
+  :`Hola:\n\n${n?'Os escribo de '+n+'. Somos':'Somos una asociación de'} ${S.n} personas y hemos visto el dossier de Clic.\n\n${String(S.h)==='3,2,4,2,3'?'':`Calculamos que dedicamos unas ${h} horas al año a la gestión. `}Nos gustaría ver la herramienta con vosotros y saber plazos y condiciones para empezar.\n\nGracias.`;
   $('txt').textContent=x;
-  $('mail').href='mailto:'+(S.dest==='l'?'hola@factorialab.es':'')+'?subject='+encodeURIComponent(S.dest==='l'?'Escaño 0'+(n?' para '+n:''):'Una herramienta para la asociación')+'&body='+encodeURIComponent(x);
+  $('mail').href='mailto:'+(S.dest==='l'?'hola@factorialab.es':'')+'?subject='+encodeURIComponent(S.dest==='l'?'Clic'+(n?' para '+n:''):'Una herramienta para la asociación')+'&body='+encodeURIComponent(x);
 }
 function todo(){
   document.querySelectorAll('[data-n]').forEach(e=>e.textContent=S.n+' personas'+(S.n>=150?' o más':''));
@@ -281,7 +281,7 @@ function poner(){
   S.nom=$('nom').value.trim();todo();
   if(!S.nom){$('eco').textContent='Escribe primero el nombre de tu asociación.';$('nom').focus();return}
   $('nom').blur();const t=tier();
-  $('pn').textContent=S.nom;$('ph').innerHTML=hemi(S.n,i=>i%3===1?'#fff':'#f26a1b','#fff','#0b0b0c');
+  $('pn').textContent=S.nom;$('ph').innerHTML=hemi(S.n,i=>i%3===1?'#fff':'#EC6F0B','#fff','#0b0b0c');
   $('pp').textContent=S.n+' personas'+(S.n>=150?' o más':'')+' · '+eur(t.m,2)+' al mes + IVA';
   $('port').hidden=false;$('port').scrollTop=0;document.documentElement.style.overflow='hidden';$('pok').focus({preventScroll:true});
 }
@@ -290,7 +290,7 @@ $('pok').addEventListener('click',()=>{cerrar();$('probar').scrollIntoView();$('
 $('pno').addEventListener('click',()=>{cerrar();$('nom').focus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
 // En GitHub Pages el navegador guarda copias 10 minutos: se pide siempre la demo actual
-if(/github\.io$/.test(location.hostname))document.querySelectorAll('a[href^="demo/"]').forEach(a=>a.href+='?v=3');
+if(/github\.io$/.test(location.hostname))document.querySelectorAll('a[href^="demo/"]').forEach(a=>a.href+='?v=4');
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;let foco=null;
   if(d.t){S.tab=d.t;prueba();foco='t-'+d.t}

@@ -13,7 +13,7 @@
     { id: 'aldia', n: 'Al Día', c: 'ad' },
     { id: 'ensayo', n: 'Ensayo', c: 'en' },
     { id: 'transgestion', n: 'Transgestión', c: 'tg' },
-    { id: 'escano', n: 'Escaño 0', c: 'e0' },
+    { id: 'escano', n: 'Clic', c: 'e0' },
     { id: 'noventa', n: 'Noventa', c: 'nv' },
   ];
   const PACKS = {
@@ -66,8 +66,8 @@
       hasta: d.hasta || mas(hoy(), MODOS[d.modo || 'Mensual']), activo: d.activo !== false, notas: d.notas || '',
       creado: new Date().toISOString(), ultimo: null, accesos: 0, ejemplo: !!d.ejemplo };
   }
-  const socia = () => nuevoUsuario({ nombre: 'Alex Sanz', empresa: 'Colectivo Barrio Vivo · socio', usuario: 'alex', clave: '000', permisos: ['escano'], plan: 'Socia de una entidad', modo: 'Anual', hasta: mas(hoy(), 365), e0rol: 'socia', e0id: 's3', notas: 'Entra en Escaño 0 como socio, sin la gestión de la junta.', ejemplo: true });
-  const tesorero = () => nuevoUsuario({ nombre: 'Omar Haddad', empresa: 'Colectivo Barrio Vivo · tesorería', usuario: 'omar@barriovivo.example', clave: 'tesoreria2027', permisos: ['escano'], plan: 'Socia de una entidad', modo: 'Anual', hasta: mas(hoy(), 365), e0rol: 'tesoreria', e0id: 's4', notas: 'Entra en Escaño 0 con el rol de tesorería.', ejemplo: true });
+  const socia = () => nuevoUsuario({ nombre: 'Alex Sanz', empresa: 'Colectivo Barrio Vivo · socio', usuario: 'alex', clave: '000', permisos: ['escano'], plan: 'Socia de una entidad', modo: 'Anual', hasta: mas(hoy(), 365), e0rol: 'socia', e0id: 's3', notas: 'Entra en Clic como socio, sin la gestión de la junta.', ejemplo: true });
+  const tesorero = () => nuevoUsuario({ nombre: 'Omar Haddad', empresa: 'Colectivo Barrio Vivo · tesorería', usuario: 'omar@barriovivo.example', clave: 'tesoreria2027', permisos: ['escano'], plan: 'Socia de una entidad', modo: 'Anual', hasta: mas(hoy(), 365), e0rol: 'tesoreria', e0id: 's4', notas: 'Entra en Clic con el rol de tesorería.', ejemplo: true });
   function semilla() {
     const h = hoy();
     const u = [
@@ -92,9 +92,9 @@
     return { v: 5, usuarios: u, registro: reg };
   }
   function leer() {
-    let d = null; try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    let d = null; try { d = JSON.parse((localStorage.getItem(KEY) || 'null').replace(/Esca\u00f1o 0/g, 'Clic')); } catch (e) {}
     if (!d || !Array.isArray(d.usuarios)) { d = semilla(); guardar(d); }
-    if ((d.v || 1) < 2) { // llega Escaño 0: «Todas» la incluye y se añade la asociación de ejemplo
+    if ((d.v || 1) < 2) { // llega Clic: «Todas» la incluye y se añade la asociación de ejemplo
       d.usuarios.forEach(u => { if (u.plan === 'Todas' && !u.permisos.includes('escano')) u.permisos.push('escano'); });
       if (!d.usuarios.some(u => u.usuario === 'coordinacion@barriovivo.example')) d.usuarios.push(nuevoUsuario({ nombre: 'Marta Rey', empresa: 'Colectivo Barrio Vivo', usuario: 'coordinacion@barriovivo.example', clave: 'barriovivo2027', permisos: ['escano', 'subvenciona', 'aldia'], plan: 'Pack Tercer Sector', modo: 'Anual', hasta: mas(hoy(), 300), ejemplo: true }));
       d.v = 2; guardar(d);
@@ -103,7 +103,7 @@
       d.usuarios.forEach(u => { if (u.modo === 'Puntual') u.modo = 'Trimestral'; if (u.plan === 'Pack Asistido') u.plan = 'Pack Empresa'; });
       d.v = 3; guardar(d);
     }
-    if (d.v < 4) { // Escaño 0: socia de ejemplo que entra sin permisos de junta
+    if (d.v < 4) { // Clic: socia de ejemplo que entra sin permisos de junta
             if (!d.usuarios.some(u => u.usuario === 'omar@barriovivo.example')) d.usuarios.push(tesorero());
       d.v = 4; guardar(d);
     }

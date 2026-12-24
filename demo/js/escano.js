@@ -1,7 +1,7 @@
-/* Factoría Lab · Escaño 0 (versión de demostración)
+/* Factoría Lab · Clic (versión de demostración)
    Gestión y participación para asociaciones, colectivos y ONG: personas, cuotas, avisos,
    actividades, propuestas, votaciones, asamblea y elecciones, más la salud de la asociación
-   y la memoria anual. Adaptado del prototipo «Escaño 0 · Para asociaciones y colectivos».
+   y la memoria anual. Adaptado del prototipo «Clic · Para asociaciones y colectivos».
    Todo se guarda en este navegador; los datos son ficticios. */
 (() => {
   const root = document.getElementById('e0');
@@ -34,7 +34,7 @@
       ],
       cuotas: { anio: new Date().getFullYear() + 1, general: 15, reducida: 5, remesas: [{ f: rel(-340), t: 'Cuotas del año pasado', n: 6, total: 70, e: 'Cobrada' }] },
       avisos: [
-        { f: rel(-1), a: 'Toda la asociación', n: 10, s: 'Asamblea en menos de una semana', t: 'Si no puedes venir, delega tu voto desde Escaño 0.', portada: true },
+        { f: rel(-1), a: 'Toda la asociación', n: 10, s: 'Asamblea en menos de una semana', t: 'Si no puedes venir, delega tu voto desde Clic.', portada: true },
         { f: rel(-4), a: 'Toda la asociación', n: 10, s: 'Cuotas del próximo año', t: 'Ya podéis pagar la cuota: 15 € general, 5 € reducida. Las domiciliadas se cobran en enero.', portada: true },
         { f: rel(-9), a: 'Inscritas en: Limpieza del parque', n: 23, s: 'Gracias', t: 'Gracias a las 23 personas que vinisteis a la limpieza del parque.', portada: false },
       ],
@@ -548,7 +548,7 @@
     const lin = (t) => CAT[t].map(c => [c, suma(mv.filter(m => m.t === t && m.cat === c))]).filter(([, v]) => v).map(([c, v]) => `  ${c.padEnd(22, '.')} ${eur(v, 2).padStart(12)}`).join('\n');
     return [`CUENTAS ANUALES ${anio} · ${D.cfg.nombre}`, '', 'CUENTA DE RESULTADOS', 'Ingresos', lin('i'), `  ${'Total ingresos'.padEnd(22, '.')} ${eur(ing, 2).padStart(12)}`, '', 'Gastos', lin('g'), `  ${'Total gastos'.padEnd(22, '.')} ${eur(gas, 2).padStart(12)}`, '',
       `RESULTADO DEL EJERCICIO: ${eur(ing - gas, 2)} (${ing - gas >= 0 ? 'superávit' : 'déficit'})`, '', 'TESORERÍA A FECHA DE HOY', `  Banco: ${eur(sl.banco, 2)}`, `  Caja: ${eur(sl.caja, 2)}`, '',
-      'SUBVENCIONES', ...D.subv.map(x => `  ${x.n}: concedida ${eur(x.conc)}, cobrada ${eur(x.cobrado)}.`), '', 'Documento generado con Escaño 0 · Factoría Lab. Lo aprueba la asamblea; revisadlo con vuestra gestoría si tenéis obligación de presentar cuentas.'].join('\n');
+      'SUBVENCIONES', ...D.subv.map(x => `  ${x.n}: concedida ${eur(x.conc)}, cobrada ${eur(x.cobrado)}.`), '', 'Documento generado con Clic · Factoría Lab. Lo aprueba la asamblea; revisadlo con vuestra gestoría si tenéis obligación de presentar cuentas.'].join('\n');
   }
 
   // ---------- Documentos ----------
@@ -580,7 +580,7 @@
       `3. Participación y decisiones`, `Se han cerrado ${cer.length} votaciones. ${cer.map(v => `«${v.q}»: ${resultado(v).txt.toLowerCase()} con un ${resultado(v).part} % de participación.`).join(' ')}`,
       ...D.acuerdos.map(a => `- Acuerdo: ${a.t}. Responsable: ${a.r}. Estado: ${a.e.toLowerCase()}.`), '',
       `4. Cuentas de cuotas`, `Cuota general de ${eur(D.cuotas.general)} y reducida de ${eur(D.cuotas.reducida)}. Al día: ${D.censo.filter(x => x.cuota).length} personas.`, '',
-      `Documento generado con Escaño 0 · Factoría Lab. Revisadlo antes de presentarlo.`,
+      `Documento generado con Clic · Factoría Lab. Revisadlo antes de presentarlo.`,
     ].join('\n');
   }
   function memoria() {
@@ -666,7 +666,7 @@
     if (a === 'm182') { const l = anioMov().filter(m => m.cat === 'Donaciones'); descargar('modelo-182.csv', '\uFEFFnif;donante;importe\n' + l.map(m => [m.nif || '', m.donante || m.c, String(m.imp).replace('.', ',')].join(';')).join('\n'), 'text/csv'); return; }
     if (a === 'cuentas-dl') { descargar('cuentas-anuales.txt', textoCuentas()); return; }
     if (a === 'cuentas-doc') { const tx = textoCuentas(); D.docs.unshift({ id: 'd' + Date.now(), n: `Cuentas anuales ${new Date().getFullYear()}.txt`, carp: 'Contabilidad', f: rel(0), size: tx.length, por: 's1', vis: 'todas', texto: tx }); log('Cuentas anuales guardadas en Documentos.'); toast('Guardadas en Documentos › Contabilidad.'); }
-    if (a === 'convocatoria') { const A = D.asamblea; descargar('convocatoria.txt', `CONVOCATORIA · ${D.cfg.nombre}\n\nSe convoca la ${A.t.toLowerCase()} el ${fecha(A.f)} a las ${A.h} en ${A.lugar}.\n\nOrden del día:\n${A.orden.map((o, i) => (i + 1) + '. ' + o).join('\n')}\n\nSi no puedes asistir, delega tu voto desde Escaño 0.`); return; }
+    if (a === 'convocatoria') { const A = D.asamblea; descargar('convocatoria.txt', `CONVOCATORIA · ${D.cfg.nombre}\n\nSe convoca la ${A.t.toLowerCase()} el ${fecha(A.f)} a las ${A.h} en ${A.lugar}.\n\nOrden del día:\n${A.orden.map((o, i) => (i + 1) + '. ' + o).join('\n')}\n\nSi no puedes asistir, delega tu voto desde Clic.`); return; }
     if (a === 'vis') { const d = D.docs.find(x => x.id === id); d.vis = d.vis === 'todas' ? 'junta' : 'todas'; }
     if (a === 'bajar') { const d = D.docs.find(x => x.id === id); if (d.data) { const l = document.createElement('a'); l.href = d.data; l.download = d.n; document.body.appendChild(l); l.click(); l.remove(); } else descargar(d.n.replace(/\.[a-z]+$/i, '') + '.txt', d.texto || ''); return; }
     if (a === 'borrar-doc') { if (!t.dataset.ok) { t.dataset.ok = 1; t.textContent = '¿Seguro?'; return; } const d = D.docs.find(x => x.id === id); D.docs = D.docs.filter(x => x.id !== id); log(`Borrado el documento «${d.n}».`); }
@@ -725,7 +725,7 @@
   }
 
   function app(salir) {
-    root.innerHTML = `<div class="hz-bar"><div class="wrap hz-bar-in"><span class="hz-logo"><i aria-hidden="true">0</i>Escaño 0</span><nav class="hz-tabs" aria-label="Secciones de Escaño 0"></nav><button type="button" class="linkbtn" data-salir>Salir</button></div></div>
+    root.innerHTML = `<div class="hz-bar"><div class="wrap hz-bar-in"><span class="hz-logo"><i aria-hidden="true">C</i>Clic</span><nav class="hz-tabs" aria-label="Secciones de Clic"></nav><button type="button" class="linkbtn" data-salir>Salir</button></div></div>
       <div class="hz-main"><div class="wrap" id="e0-v" tabindex="-1"></div></div>`;
     root.querySelector('[data-salir]').addEventListener('click', salir);
     root.addEventListener('click', clic); root.addEventListener('change', cambio); root.addEventListener('submit', enviar);
@@ -749,7 +749,7 @@
   }
 
   Hz.gate({
-    id: 'escano', root, badge: window.HZ_PLATAFORMA ? 'Escaño 0 · ' + window.HZ_PLATAFORMA : 'Herramienta Factoría Lab · Escaño 0',
+    id: 'escano', root, badge: window.HZ_PLATAFORMA ? 'Clic · ' + window.HZ_PLATAFORMA : 'Herramienta Factoría Lab · Clic',
     titulo: 'Cobra las cuotas. Avisa a tu gente. <em>Vota en asamblea.</em>',
     lead: 'Para asociaciones, colectivos y ONG. La lista de socias, las cuotas, los avisos, las actividades, las votaciones y la asamblea, en un solo sitio y desde el móvil. A precio de asociación.',
     feats: [['Socias y cuotas', 'Libro de socias, recibos y remesas'], ['Votaciones con quórum', 'Las reglas de vuestros estatutos'], ['Asamblea y elecciones', 'Asistencia, delegación de voto y actas'], ['Memoria anual', 'Se escribe sola con lo que ya está dentro']],
